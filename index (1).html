@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bill Yates — Content Strategy Lead</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --cream: #f5f2ed;
+      --ink: #1a1814;
+      --mid: #7a7670;
+      --accent: #c8a97e;
+      --line: #e0dbd3;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --mono: 'DM Mono', monospace;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--cream); color: var(--ink); font-family: var(--serif); font-weight: 300; line-height: 1.7; overflow-x: hidden; }
+
+    /* ── NAV ── */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 4rem; background: rgba(245,242,237,0.93); backdrop-filter: blur(10px); border-bottom: 1px solid transparent; transition: border-color 0.3s; }
+    nav.scrolled { border-color: var(--line); }
+    .nav-logo { font-size: 1.05rem; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); text-decoration: none; }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mid); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--ink); }
+
+    /* ── HERO ── */
+    #hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 0 4rem; padding-top: 5rem; gap: 4rem; }
+    .hero-text { max-width: 520px; }
+    .hero-label { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.5rem; display: block; opacity: 0; animation: fadeUp 0.8s 0.2s forwards; }
+    .hero-name { font-size: clamp(3rem,5vw,5.5rem); font-weight: 300; line-height: 1.05; letter-spacing: -0.01em; margin-bottom: 1.5rem; opacity: 0; animation: fadeUp 0.8s 0.4s forwards; }
+    .hero-name em { font-style: italic; color: var(--mid); }
+    .hero-desc { font-size: 1.1rem; color: var(--mid); max-width: 420px; margin-bottom: 2.5rem; opacity: 0; animation: fadeUp 0.8s 0.6s forwards; }
+    .hero-cta { display: inline-flex; align-items: center; gap: 0.75rem; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--ink); padding-bottom: 2px; transition: color 0.2s, border-color 0.2s; opacity: 0; animation: fadeUp 0.8s 0.8s forwards; }
+    .hero-cta:hover { color: var(--accent); border-color: var(--accent); }
+    .hero-cta svg { transition: transform 0.2s; }
+    .hero-cta:hover svg { transform: translateX(4px); }
+
+    .hero-image { opacity: 0; animation: fadeIn 1.2s 0.5s forwards; }
+    .hero-image-frame { aspect-ratio: 4/5; overflow: hidden; position: relative; background: #d5cec4; }
+    .hero-image-frame::after { content:''; position:absolute; inset:0; background: linear-gradient(135deg,rgba(200,169,126,0.12) 0%,transparent 60%); pointer-events:none; }
+    .hero-image-frame img { width:100%; height:100%; object-fit:cover; object-position: center top; display:block; }
+    .hero-image-caption { margin-top: 1rem; font-family: var(--mono); font-size: 0.63rem; color: var(--mid); letter-spacing: 0.1em; }
+
+    /* ── SECTIONS ── */
+    section { padding: 7rem 4rem; border-top: 1px solid var(--line); }
+    .section-header { display: flex; align-items: baseline; gap: 1.5rem; margin-bottom: 4rem; }
+    .section-num { font-family: var(--mono); font-size: 0.63rem; color: var(--accent); letter-spacing: 0.1em; }
+    .section-title { font-size: clamp(2rem,3vw,2.8rem); font-weight: 300; letter-spacing: -0.01em; }
+    .section-title em { font-style: italic; }
+
+    /* ── ABOUT ── */
+    #about .about-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 6rem; align-items: start; }
+    .about-aside { position: sticky; top: 6rem; }
+    .about-aside-img { width:100%; aspect-ratio:3/4; background:#d5cec4; overflow:hidden; margin-bottom:1rem; }
+    .about-aside-img img { width:100%; height:100%; object-fit:cover; object-position: center top; display:block; }
+    .about-tagline { font-family: var(--mono); font-size: 0.63rem; letter-spacing: 0.1em; color: var(--mid); text-transform: uppercase; }
+    .about-body p { font-size: 1.15rem; color: var(--mid); margin-bottom: 1.5rem; max-width: 560px; }
+    .about-body p strong { color: var(--ink); font-weight: 400; }
+
+    /* ── PROJECTS ── */
+    .filter-bar { display:flex; gap:0.5rem; margin-bottom:2.5rem; flex-wrap:wrap; }
+    .filter-btn { font-family:var(--mono); font-size:0.63rem; letter-spacing:0.1em; text-transform:uppercase; padding:0.45rem 1rem; border:1px solid var(--line); background:transparent; color:var(--mid); cursor:pointer; transition:all 0.2s; }
+    .filter-btn:hover, .filter-btn.active { background:var(--ink); color:var(--cream); border-color:var(--ink); }
+    .projects-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; }
+    .project-card { position:relative; overflow:hidden; cursor:pointer; text-decoration:none; color:inherit; display:block; }
+    .project-card.hidden { display:none; }
+
+    /* image-based project tiles */
+    .project-img { width:100%; aspect-ratio:3/4; position:relative; overflow:hidden; }
+    .project-img img { width:100%; height:100%; object-fit:cover; transition:transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94); display:block; }
+    .project-card:hover .project-img img { transform:scale(1.06); }
+
+    /* cover-card tiles (for PDFs / pages without real images) */
+    .project-cover { width:100%; aspect-ratio:3/4; display:flex; flex-direction:column; justify-content:flex-end; padding:1.6rem 1.4rem; position:relative; overflow:hidden; transition:filter 0.4s; }
+    .project-cover-bg { position:absolute; inset:0; z-index:0; }
+    .project-cover-label { position:relative; z-index:1; font-family:var(--mono); font-size:0.6rem; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.6); margin-bottom:0.5rem; }
+    .project-cover-title { position:relative; z-index:1; font-family:var(--serif); font-size:1.05rem; font-weight:400; color:#fff; line-height:1.3; }
+    .project-card:hover .project-cover { filter:brightness(1.08); }
+
+    /* cover palette variants */
+    .bg-slate  { background:linear-gradient(155deg,#3a4a58 0%,#1e2c38 100%); }
+    .bg-forest { background:linear-gradient(155deg,#2d4039 0%,#172520 100%); }
+    .bg-rust   { background:linear-gradient(155deg,#5c3a28 0%,#3a2018 100%); }
+    .bg-navy   { background:linear-gradient(155deg,#1e3050 0%,#0f1e36 100%); }
+    .bg-umber  { background:linear-gradient(155deg,#4a3828 0%,#2e2218 100%); }
+    .bg-storm  { background:linear-gradient(155deg,#2e3840 0%,#18242c 100%); }
+    .bg-dusk   { background:linear-gradient(155deg,#3c2e48 0%,#241a30 100%); }
+    .bg-sand   { background:linear-gradient(155deg,#4a3e2e 0%,#2e261c 100%); }
+
+    /* decorative lines on covers */
+    .cover-deco { position:absolute; top:1.4rem; left:1.4rem; right:1.4rem; z-index:1; }
+    .cover-deco-line { height:1px; background:rgba(255,255,255,0.15); margin-bottom:0.5rem; }
+    .cover-deco-line:first-child { width:40%; }
+    .cover-deco-line:nth-child(2) { width:65%; }
+    .cover-deco-line:nth-child(3) { width:50%; }
+
+    /* shared overlay */
+    .project-overlay { position:absolute; bottom:0; left:0; right:0; padding:2rem 1.4rem 1.3rem; background:linear-gradient(transparent,rgba(20,16,12,0.82)); transform:translateY(8px); opacity:0; transition:all 0.35s; z-index:2; }
+    .project-card:hover .project-overlay { opacity:1; transform:translateY(0); }
+    .project-overlay-title { font-size:0.95rem; font-weight:400; color:#fff; margin-bottom:0.25rem; line-height:1.35; }
+    .project-overlay-type { font-family:var(--mono); font-size:0.58rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent); }
+
+    .project-meta { padding:0.9rem 0 0.4rem; border-top:1px solid var(--line); margin-top:2px; }
+    .project-meta h3 { font-size:0.9rem; font-weight:400; margin-bottom:0.12rem; line-height:1.3; }
+    .project-meta span { font-family:var(--mono); font-size:0.58rem; color:var(--mid); letter-spacing:0.08em; text-transform:uppercase; }
+
+    /* ── SKILLS ── */
+    #skills .skills-layout { display:grid; grid-template-columns:repeat(3,1fr); gap:3rem 4rem; }
+    .skill-group h3 { font-family:var(--mono); font-size:0.63rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--accent); margin-bottom:1.2rem; padding-bottom:0.75rem; border-bottom:1px solid var(--line); }
+    .skill-group ul { list-style:none; }
+    .skill-group li { font-size:1rem; color:var(--mid); padding:0.38rem 0; border-bottom:1px solid var(--line); display:flex; align-items:center; gap:0.5rem; transition:color 0.2s; }
+    .skill-group li:hover { color:var(--ink); }
+    .skill-group li::before { content:'—'; color:var(--accent); font-size:0.75rem; flex-shrink:0; }
+
+    /* ── EXPERIENCE ── */
+    #experience .exp-list { max-width:740px; }
+    .exp-item { display:grid; grid-template-columns:170px 1fr; gap:3rem; padding:2.5rem 0; border-bottom:1px solid var(--line); }
+    .exp-item:first-child { border-top:1px solid var(--line); }
+    .exp-year { font-family:var(--mono); font-size:0.65rem; letter-spacing:0.06em; color:var(--mid); padding-top:0.35rem; line-height:1.6; }
+    .exp-role { font-size:1.2rem; font-weight:400; margin-bottom:0.2rem; }
+    .exp-place { font-family:var(--mono); font-size:0.65rem; letter-spacing:0.08em; color:var(--accent); text-transform:uppercase; margin-bottom:0.75rem; }
+    .exp-desc { font-size:0.98rem; color:var(--mid); margin-bottom:0.75rem; }
+    .exp-bullets { list-style:none; }
+    .exp-bullets li { font-size:0.95rem; color:var(--mid); padding:0.3rem 0; display:flex; gap:0.6rem; }
+    .exp-bullets li::before { content:'→'; color:var(--accent); flex-shrink:0; font-size:0.8rem; margin-top:0.22rem; }
+
+    /* ── CONTACT ── */
+    #contact { min-height:60vh; display:flex; flex-direction:column; justify-content:center; }
+    .contact-inner { max-width:680px; }
+    .contact-headline { font-size:clamp(2.5rem,4vw,4rem); font-weight:300; line-height:1.1; margin-bottom:2rem; }
+    .contact-headline em { font-style:italic; color:var(--mid); }
+    .contact-links { display:flex; flex-direction:column; }
+    .contact-link { display:flex; justify-content:space-between; align-items:center; padding:1.4rem 0; border-bottom:1px solid var(--line); text-decoration:none; color:var(--ink); transition:color 0.2s; font-size:1.05rem; }
+    .contact-link:first-child { border-top:1px solid var(--line); }
+    .contact-link:hover { color:var(--accent); }
+    .contact-link span { font-family:var(--mono); font-size:0.63rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--mid); }
+    .contact-link:hover span { color:var(--accent); }
+
+    /* ── FOOTER ── */
+    footer { padding:2rem 4rem; border-top:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; }
+    footer p { font-family:var(--mono); font-size:0.63rem; color:var(--mid); letter-spacing:0.08em; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+    .reveal { opacity:0; transform:translateY(24px); transition:opacity 0.8s ease,transform 0.8s ease; }
+    .reveal.visible { opacity:1; transform:none; }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:900px){
+      nav{padding:1.2rem 2rem;}
+      #hero{grid-template-columns:1fr;padding:6rem 2rem 4rem;}
+      .hero-image{display:none;}
+      section{padding:5rem 2rem;}
+      #about .about-grid{grid-template-columns:1fr;gap:3rem;}
+      .about-aside{position:static;}
+      .projects-grid{grid-template-columns:1fr 1fr;}
+      #skills .skills-layout{grid-template-columns:1fr 1fr;}
+      .exp-item{grid-template-columns:1fr;gap:0.5rem;}
+      footer{flex-direction:column;gap:0.5rem;text-align:center;}
+    }
+    @media(max-width:600px){
+      .projects-grid{grid-template-columns:1fr;}
+      #skills .skills-layout{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">Bill Yates</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Work</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">CV</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-text">
+    <span class="hero-label">Content Strategy · B2B Media · Digital Infrastructure</span>
+    <h1 class="hero-name">Bill<br /><em>Yates</em></h1>
+    <p class="hero-desc">Content Strategy and Marketing Automation Lead with 11+ years building content functions in global B2B organisations. Based in London.</p>
+    <a href="#projects" class="hero-cta">
+      View my work
+      <svg width="16" height="10" viewBox="0 0 16 10" fill="none"><path d="M1 5H15M15 5L11 1M15 5L11 9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+  <div class="hero-image">
+    <div class="hero-image-frame">
+      <img src="https://capacityglobal.com/wp-content/uploads/2025/09/Bill-1.jpg" alt="Bill Yates" />
+    </div>
+    <p class="hero-image-caption">— Content Strategy Lead, techoraco</p>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header reveal">
+    <span class="section-num">01</span>
+    <h2 class="section-title">About <em>me</em></h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-aside reveal">
+      <div class="about-aside-img">
+        <img src="https://capacityglobal.com/wp-content/uploads/2025/09/Bill-1.jpg" alt="Bill Yates" />
+      </div>
+      <p class="about-tagline">London, UK · techoraco</p>
+    </div>
+    <div class="about-body reveal">
+      <p>I'm a <strong>Content Strategy and Marketing Automation Lead</strong> with 11+ years building and scaling content functions from zero to maturity in global B2B organisations.</p>
+      <p>I have a proven track record <strong>defining SEO and AI-optimised content strategies</strong>, leading website redesigns, and delivering multi-channel campaigns for million-pound events and media brands at techoraco, the parent company of Capacity.</p>
+      <p>I report from industry events across the connectivity and digital infrastructure space, producing <strong>market intelligence, long-form journalism, white papers and video content</strong> covering data centres, AI, broadband, telecoms, subsea and satellite.</p>
+      <p>Multilingual in Russian, French and Finnish, with extensive experience managing teams across <strong>UK, European and CIS markets</strong>. I hold an MA in Applied Linguistics (Distinction) from Birkbeck, University of London.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header reveal">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Selected <em>work</em></h2>
+  </div>
+
+  <div class="filter-bar reveal">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="whitepaper">White Papers</button>
+    <button class="filter-btn" data-filter="article">Articles</button>
+    <button class="filter-btn" data-filter="video">Video</button>
+    <button class="filter-btn" data-filter="web">Web &amp; Hubs</button>
+    <button class="filter-btn" data-filter="newsletter">Newsletter</button>
+  </div>
+
+  <div class="projects-grid reveal">
+
+    <!-- ═══ WHITE PAPERS (cover cards — PDFs have no OG images) ═══ -->
+
+    <a class="project-card" data-cat="whitepaper" href="https://www.datacloudglobalcongress.com/data-centres-finding-net-new-power" target="_blank" rel="noopener">
+      <div class="project-cover bg-navy">
+        <div class="project-cover-bg"></div>
+        <div class="cover-deco"><div class="cover-deco-line"></div><div class="cover-deco-line"></div><div class="cover-deco-line"></div></div>
+        <span class="project-cover-label">Market Tracker</span>
+        <h3 class="project-cover-title">Data Centres: Finding Net-New Power</h3>
+      </div>
+      <div class="project-overlay">
+        <p class="project-overlay-type">Market Tracker</p>
+        <h3 class="project-overlay-title">Power supply deals in the data centre sector</h3>
+      </div>
+      <div class="project-meta">
+        <h3>Data Centre Power Supply Tracker</h3>
+        <span>Market Intelligence · Datacloud</span>
+      </div>
+    </a>
+
+    <a class="project-card" data-cat="whitepaper" href="https://contents.comms.delinian.com/rs/462-OQR-635/images/Brazil.pdf" target="_blank" rel="noopener">
+      <div class="project-cover bg-forest">
+        <div class="project-cover-bg"></div>
+        <div class="cover-deco"><div class="cover-deco-line"></div><div class="cover-deco-line"></div><div class="cover-deco-line"></div></div>
+        <span class="project-cover-label">Industry Report</span>
+        <h3 class="project-cover-title">Brazilian Telecoms &amp; Digital Infrastructure</h3>
+      </div>
+      <div class="project-overlay">
+        <p class="project-overlay-type">Industry Report</p>
+        <h3 class="project-overlay-title">Brazil telecoms and digital infrastructure landscape</h3>
+      </div>
+      <div class="project-meta">
+        <h3>Brazilian Telecoms &amp; Digital Infrastructure</h3>
+        <span>Market Report · Capacity</span>
+      </div>
+    </a>
+
+    <a class="project-card" data-cat="whitepaper" href="https://contents.comms.delinian.com/rs/462-OQR-635/images/How%20telcos%20are%20using%20AI.pdf" target="_blank" rel="noopener">
+      <div class="project-cover bg-slate">
+        <div class="project-cover-bg"></div>
+        <div class="cover-deco"><div class="cover-deco-line"></div><div class="cover-deco-line"></div><div class="cover-deco-line"></div></div>
+        <span class="project-cover-label">Case Study Book</span>
+        <h3 class="project-cover-title">How Telcos Are Using AI</h3>
+      </div>
+      <div class="project-overlay">
+        <p class="project-overlay-type">Case Study Book</p>
+        <h3 class="project-overlay-title">AI adoption across the telecoms industry</h3>
+      </div>
+      <div class="project-meta">
+        <h3>How Telcos Are Using AI</h3>
+        <span>Case Studies · Capacity</span>
+      </div>
+    </a>
+
+    <a class="project-card" data-cat="whitepaper" href="https://custom.cvent.com/15D3DB3BF65342FCB902F7924267A693/files/event/4fb357d06f2e41cdaa192565077ec3fc/123f10bd642542a8bdcd827883b52354.pdf" target="_blank" rel="noopener">
+      <div class="project-cover bg-rust">
+        <div class="project-cover-bg"></div>
+        <div class="cover-deco"><div class="cover-deco-line"></div><div class="cover-deco-line"></div><div class="cover-deco-line"></div></div>
+        <span class="project-cover-label">In-Depth Report</span>
+        <h3 class="project-cover-title">US Broadband Funding</h3>
+      </div>
+      <div class="project-overlay">
+        <p class="project-overlay-type">In-Depth Report</p>
+        <h3 class="project-overlay-title">The landscape of US broadband funding programmes</h3>
+      </div>
+      <div class="project-meta">
+        <h3>US Broadband Funding In-Depth Report</h3>
+        <span>Market Intelligence</span>
+      </div>
+    </a>
+
+    <a class="project-card" data-cat="whitepaper" href="https://content.comms.techoraco.com/rs/462-OQR-635/images/Data%20centre%20design%20in%20the%20Middle%20East%20report.pdf" target="_blank" rel="noopener">
+      <div class="project-cover bg-umber">
+        <div class="project-cover-bg"></div>
+        <div class="cover-deco"><div class="cover-deco-line"></div><div class="cover-deco-line"></div><div class="cover-deco-line"></div></div>
+        <span class="project-cover-label">Design Guide</span>
+        <h3 class="project-cover-title">Designing Data Centres in the Middle East</h3>
+      </div>
+      <div class="project-overlay">
+        <p class="project-overlay-type">Design Guide</p>
+        <h3 class="project-overlay-title">Infrastructure design considerations for Middle East DCs</h3>
+      </div>
+      <div class="project-meta">
+        <h3>Designing Data Centres in the Middle East</h3>
+        <span>Guide · techoraco</span>
+      </div>
+    </a>
+
+    <a class="project-card" data-cat="whitepaper" href="https://content.comms.techoraco.com/rs/462-OQR-635/images/ITW%20data%20center%20report%20%281%29.pdf" target="_blank" rel="noopener">
+      <div class="project-cover bg-storm">
+        <div class="project-cover-bg"></div>
+        <div class="cover-deco"><div class="cover-deco-line"></div><div class="cover-deco-line"></div><div class="cover-deco-line"></div></div>
+        <span class="project-cover-label">White Paper</span>
+        <h3 class="project-cover-title">Data Centre Interconnection in the United States</h3>
+      </div>
+      <div class="project-overlay">
+        <p class="project-overlay-type">White Paper</p>
+        <h3 class="project-overlay-title">US data centre interconnection market and trends</h3>
+      </div>
+      <div class="project-meta">
+        <h3>Data Centre Interconnection in the US</h3>
+        <span>Market Report · ITW</span>
+      </div>
+    </a>
+
+    <!-- ═══ ARTICLES (real images) ═══ -->
+
+    <a class="project-card" data-cat="article" href="https://capacityglobal.com/news/what-we-learned-capacity-middle-east-2026/" target="_blank" rel="noopener">
+      <div class="project-img">
+        <img src="https://capacityglobal.com/wp-content/uploads/2026/02/1770831269304.jpg" alt="Capacity Middle East 2026" loading="lazy" />
+      </div>
+      <div class="project-overlay">
+        <p class="project-overlay-type">Event Debrief</p>
+        <h3 class="project-overlay-title">10 Things We Learned at Capacity Middle East 2026</h3>
+      </div>
+      <div class="project-meta">
+        <h3>10 Things We Learned at Capacity Middle East 2026</h3>
+        <span>Article · Feb 2026</span>
+      </div>
+    </a>
+
+    <a class="project-card" data-cat="article" href="https://capacityglobal.com/news/brazil-telecoms-ai-profile/" target="_blank" rel="noopener">
+      <div class="project-img">
+        <img src="https://capacityglobal.com/wp-content/uploads/2026/03/Brazil-Country-Profile.png" alt="Brazil Country Profile" loading="lazy" />
+      </div>
+      <div class="project-overlay">
+        <p class="project-overlay-type">Country Profile</p>
+        <h3 class="project-overlay-title">Brazil: the Goldilocks Zone for AI</h3>
+      </div>
+      <div class="project-meta">
+        <h3>Brazil: the Goldilocks Zone for AI</h3>
+        <span>Market Profile · Mar 2026</span>
+      </div>
+    </a>
+
+    <a class="project-card" data-cat="article" href="https://www.capacitymedia.com/article/2ecajf4mmyzl4rr3fwlj4/news/article-dawn-childs-bridging-the-gap-how-the-energy-and-data-centre-worlds-can-collaborate" target="_blank" rel="noopener">
+      <div class="project-cover bg-dusk">
+        <div class="project-cover-bg"></div>
+        <div class="cover-deco"><div class="cover-deco-line"></div><div class="cover-deco-line"></div><div class="cover-deco-line"></div></div>
+        <span class="project-cover-label">C-Suite Interview</span>
+        <h3 class="project-cover-title">Dawn Childs: Bridging the Gap Between Energy &amp; Data Centres</h3>
+      </div>
+      <div class="project-overlay">
+        <p class="project-overlay-type">C-Suite Interview</p>
+        <h3 class="project-overlay-title">How the energy and data centre worlds can collaborate</h3>
+      </div>
+      <div class="project-meta">
+        <h3>Dawn Childs: Energy &amp; Data Centre Collaboration</h3>
+        <span>Long-form Interview · Capacity</span>
+      </div>
+    </a>
+
+    <!-- ═══ VIDEOS ═══ -->
+
+    <a class="project-card" data-cat="video" href="https://www.youtube.com/watch?v=DgykCD_HFqE" target="_blank" rel="noopener">
+      <div class="project-img">
+        <img src="https://img.youtube.com/vi/DgykCD_HFqE/maxresdefault.jpg" alt="Expert video interview" loading="lazy" onerror="this.src='https://img.youtube.com/vi/DgykCD_HFqE/hqdefault.jpg'" />
+      </div>
+      <div class="project-overlay">
+        <p class="project-overlay-type">Video Interview</p>
+        <h3 class="project-overlay-title">Market Expert Interview — Trade Event</h3>
+      </div>
+      <div class="project-meta">
+        <h3>Expert Interview — Trade Event Promotion</h3>
+        <span>Video · YouTube</span>
+      </div>
+    </a>
+
+    <a class="project-card" data-cat="video" href="https://www.linkedin.com/feed/update/urn:li:activity:7325939133913227264" target="_blank" rel="noopener">
+      <div class="project-cover bg-sand">
+        <div class="project-cover-bg"></div>
+        <div class="cover-deco"><div class="cover-deco-line"></div><div class="cover-deco-line"></div><div class="cover-deco-line"></div></div>
+        <span class="project-cover-label">Engagement Video</span>
+        <h3 class="project-cover-title">Delegates Send a Message — In as Many Languages as Possible</h3>
+      </div>
+      <div class="project-overlay">
+        <p class="project-overlay-type">Engagement Video</p>
+        <h3 class="project-overlay-title">Multilingual delegate video for event engagement</h3>
+      </div>
+      <div class="project-meta">
+        <h3>Multilingual Delegate Video</h3>
+        <span>Event Engagement · LinkedIn</span>
+      </div>
+    </a>
+
+    <!-- ═══ WEB / HUBS ═══ -->
+
+    <a class="project-card" data-cat="web" href="https://www.capacitylatam.com/dealmaking-capacity-latam-gold-data" target="_blank" rel="noopener">
+      <div class="project-cover bg-forest">
+        <div class="project-cover-bg"></div>
+        <div class="cover-deco"><div class="cover-deco-line"></div><div class="cover-deco-line"></div><div class="cover-deco-line"></div></div>
+        <span class="project-cover-label">Customer Case Study</span>
+        <h3 class="project-cover-title">Dealmaking at Capacity Latam — Gold Data</h3>
+      </div>
+      <div class="project-overlay">
+        <p class="project-overlay-type">Case Study</p>
+        <h3 class="project-overlay-title">How the company helps clients achieve business results</h3>
+      </div>
+      <div class="project-meta">
+        <h3>Dealmaking at Capacity Latam — Gold Data</h3>
+        <span>Case Study · Web</span>
+      </div>
+    </a>
+
+    <a class="project-card" data-cat="web" href="https://www.capacitymiddleeast.com/iraq-telecoms-connectivity" target="_blank" rel="noopener">
+      <div class="project-cover bg-rust">
+        <div class="project-cover-bg"></div>
+        <div class="cover-deco"><div class="cover-deco-line"></div><div class="cover-deco-line"></div><div class="cover-deco-line"></div></div>
+        <span class="project-cover-label">Content Hub</span>
+        <h3 class="project-cover-title">Iraq: Telecoms &amp; Connectivity Market Hub</h3>
+      </div>
+      <div class="project-overlay">
+        <p class="project-overlay-type">Content Hub</p>
+        <h3 class="project-overlay-title">Hub page for Iraq's connectivity market information</h3>
+      </div>
+      <div class="project-meta">
+        <h3>Iraq Connectivity Market Hub</h3>
+        <span>Content Hub · Capacity Middle East</span>
+      </div>
+    </a>
+
+    <!-- ═══ NEWSLETTER ═══ -->
+
+    <a class="project-card" data-cat="newsletter" href="https://www.linkedin.com/feed/update/urn:li:activity:7364314349819023360" target="_blank" rel="noopener">
+      <div class="project-cover bg-storm">
+        <div class="project-cover-bg"></div>
+        <div class="cover-deco"><div class="cover-deco-line"></div><div class="cover-deco-line"></div><div class="cover-deco-line"></div></div>
+        <span class="project-cover-label">Newsletter</span>
+        <h3 class="project-cover-title">LinkedIn Newsletter — Data Centre Industry</h3>
+      </div>
+      <div class="project-overlay">
+        <p class="project-overlay-type">Newsletter</p>
+        <h3 class="project-overlay-title">Ongoing LinkedIn newsletter covering the data centre sector</h3>
+      </div>
+      <div class="project-meta">
+        <h3>LinkedIn Newsletter — Data Centre Industry</h3>
+        <span>Newsletter · LinkedIn</span>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header reveal">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Skills &amp; <em>expertise</em></h2>
+  </div>
+  <div class="skills-layout reveal">
+    <div class="skill-group">
+      <h3>Strategy &amp; Content</h3>
+      <ul>
+        <li>Content strategy &amp; governance</li>
+        <li>SEO &amp; AI-optimised content (AIO)</li>
+        <li>Demand generation</li>
+        <li>Global &amp; multilingual content</li>
+        <li>Marketing automation &amp; nurture</li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <h3>Leadership &amp; Delivery</h3>
+      <ul>
+        <li>Team building &amp; line management</li>
+        <li>Website redesign &amp; project delivery</li>
+        <li>Senior stakeholder management</li>
+        <li>Web analytics &amp; performance reporting</li>
+        <li>Multi-channel campaign delivery</li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <h3>Sectors</h3>
+      <ul>
+        <li>Data Centres</li>
+        <li>Telecoms &amp; Connectivity</li>
+        <li>AI &amp; Digital Infrastructure</li>
+        <li>Broadband &amp; Fibre</li>
+        <li>Subsea &amp; Satellite</li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <h3>Tools</h3>
+      <ul>
+        <li>Marketo &amp; Salesforce</li>
+        <li>Clay · Semrush · ASP</li>
+        <li>Google Analytics 4</li>
+        <li>Search Console</li>
+        <li>WordPress · Kentico CMS</li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <h3>Languages</h3>
+      <ul>
+        <li>English (Native)</li>
+        <li>Russian (Business proficient)</li>
+        <li>French (Business proficient)</li>
+        <li>Finnish (Business proficient)</li>
+        <li>Polish</li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <h3>Education</h3>
+      <ul>
+        <li>MA Applied Linguistics — Distinction</li>
+        <li>Birkbeck, University of London</li>
+        <li>BA Modern Languages (2:1)</li>
+        <li>University of Sheffield</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header reveal">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Experience <em>&amp; CV</em></h2>
+  </div>
+  <div class="exp-list reveal">
+
+    <div class="exp-item">
+      <div class="exp-year">Jul 2019 — Present</div>
+      <div>
+        <h3 class="exp-role">Content Strategy &amp; Marketing Automation Lead</h3>
+        <p class="exp-place">techoraco (Capacity)</p>
+        <p class="exp-desc">Building and leading content marketing across six event portfolios — strategy, production, governance and performance.</p>
+        <ul class="exp-bullets">
+          <li>Built content marketing functions from scratch across six portfolios, establishing strategy, workflows, governance and reporting where none previously existed.</li>
+          <li>Delivered content programmes generating 20,000+ organic pageviews and video views per cycle, influencing millions of pounds of revenue for global events.</li>
+          <li>Designed a Content Marketing Blueprint adopted across multiple previously siloed marketing teams.</li>
+          <li>Implemented SEO and AI-optimised content strategies and built tracking frameworks, establishing measurable content ROI for the first time.</li>
+          <li>Introduced and managed marketing automation nurture campaigns across the full customer lifecycle.</li>
+          <li>Line management of freelance writers, editors and agencies.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-year">Jun 2017 — Jun 2019</div>
+      <div>
+        <h3 class="exp-role">Digital Content Manager</h3>
+        <p class="exp-place">ITE Group plc (now Hyve Group)</p>
+        <p class="exp-desc">Led the Group's digital content, web development and creative function, managing a team of seven across London and Istanbul.</p>
+        <ul class="exp-bullets">
+          <li>Planned and delivered a complete redesign of 35 exhibition websites collectively generating 25 million pageviews per year.</li>
+          <li>Developed Group-level guidelines for 12-month multi-channel content strategies, used by a global marketing organisation of 200+ staff.</li>
+          <li>Expanded the function into Istanbul and Moscow, consolidating previously siloed development teams into a single global operation.</li>
+          <li>Group-level ownership of web platforms, content strategy, UX, analytics, creative design and corporate copywriting.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-year">Sep 2014 — Jun 2017</div>
+      <div>
+        <h3 class="exp-role">Digital Content Editor</h3>
+        <p class="exp-place">ITE Group plc</p>
+        <ul class="exp-bullets">
+          <li>Launched the company's content marketing function, building brand authority and generating leads for trade events across Russia and CIS markets.</li>
+          <li>Managed English and Russian editorial output for WorldBuild365, leading a team of writers and freelancers; individual articles exceeding 60,000 pageviews.</li>
+          <li>Full editorial ownership of multiple industry news and feature sites — audience profiling, editorial calendars, hands-on production.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-year">Oct 2013 — Aug 2014</div>
+      <div>
+        <h3 class="exp-role">Internal Communications Executive</h3>
+        <p class="exp-place">ITE Group plc</p>
+        <ul class="exp-bullets">
+          <li>Managed company intranet and internal news platform (Kentico CMS); coordinated multilingual internal communications across regional offices.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-year">Feb 2012 — Oct 2013</div>
+      <div>
+        <h3 class="exp-role">Russian–English Translator</h3>
+        <p class="exp-place">ITE Group plc</p>
+        <ul class="exp-bullets">
+          <li>Translated technical, marketing and corporate materials; synthesised Russian-language market content into edited English for international audiences.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner reveal">
+    <h2 class="contact-headline">Let's work<br /><em>together.</em></h2>
+    <div class="contact-links">
+      <a href="https://capacityglobal.com/author/bill-yates/" target="_blank" rel="noopener" class="contact-link">
+        Capacity Global — Author Page
+        <span>Read my work ↗</span>
+      </a>
+      <a href="https://www.linkedin.com/in/" target="_blank" rel="noopener" class="contact-link">
+        LinkedIn <!-- add your LinkedIn handle to the href above -->
+        <span>Connect ↗</span>
+      </a>
+      <a href="mailto:" class="contact-link">
+        Email <!-- add your email address to the href above -->
+        <span>Get in touch ↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Bill Yates. All rights reserved.</p>
+  <p>Content Strategy Lead, techoraco</p>
+</footer>
+
+<script>
+  // Nav scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 40));
+
+  // Reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const siblings = [...entry.target.parentElement.querySelectorAll('.reveal')];
+      setTimeout(() => entry.target.classList.add('visible'), siblings.indexOf(entry.target) * 80);
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -50px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Filter
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      document.querySelectorAll('.project-card[data-cat]').forEach(card => {
+        card.classList.toggle('hidden', f !== 'all' && card.dataset.cat !== f);
+      });
+    });
+  });
+</script>
+</body>
+</html>
